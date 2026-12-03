@@ -5,6 +5,7 @@ Hourly 2 m temperature and precipitation forecasts for Algerian cities that were
 ## Problem
 Weather models are usually fitted and judged on the same places. The question here is whether a model trained on some locations can forecast at a new location, using only that location's recent observations, its coordinates and the time of year, and whether a smoothness penalty over space and time helps. A neural model is only useful if it beats simple baselines, so every result is checked against them.
 
+
 ## Data
 - Source: NASA POWER hourly point API, community `RE` (https://power.larc.nasa.gov/api/temporal/hourly/point). Variables: T2M, PRECTOTCORR, RH2M, WS2M.
 - Licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), per the NASA POWER site.
