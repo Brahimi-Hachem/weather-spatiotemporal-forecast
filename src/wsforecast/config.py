@@ -12,7 +12,7 @@ class DataCfg:
     year: int = 2024
     variables: list[str] = field(default_factory=lambda: ["T2M", "PRECTOTCORR", "RH2M", "WS2M"])
     raw_dir: str = "data/raw"
-    unseen_fraction: float = 0.25
+    unseen_fraction: float = 0.3
     split_seed: int = 42
     train_end: str = "2024-09-01"
     val_end: str = "2024-11-01"
@@ -30,15 +30,15 @@ class RunCfg:
 @dataclass
 class ModelCfg:
     d_model: int = 64
-    n_heads: int = 4
-    d_ff: int = 128
-    n_layers: int = 2
+    n_heads: int = 8
+    d_ff: int = 64
+    n_layers: int = 4
     n_freq: int = 4
 
 
 @dataclass
 class TrainCfg:
-    epochs: int = 50
+    epochs: int = 25
     batch_size: int = 256
     lr: float = 1e-4
     sobolev_order: int = 2
