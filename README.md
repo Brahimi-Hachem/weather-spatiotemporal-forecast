@@ -1,5 +1,7 @@
 # weather-spatiotemporal-forecast
 
+[![CI](https://github.com/Brahimi-Hachem/weather-spatiotemporal-forecast/actions/workflows/ci.yml/badge.svg)](https://github.com/Brahimi-Hachem/weather-spatiotemporal-forecast/actions)
+
 Hourly 2 m temperature and precipitation forecasts for Algerian cities that were **not in the training data**. It compares a small continuous spatiotemporal transformer (CST, with a Sobolev smoothness penalty) against persistence, climatology and LightGBM. The honest headline: the model wins on temperature at 1 hour, but it does not beat persistence on temperature at 24 hours or on precipitation.
 
 ## Problem
