@@ -9,7 +9,7 @@ import numpy as np
 import torch
 
 from .config import Config
-from .data import Samples, Scaler, TARGETS
+from .data import TARGETS, Samples, Scaler
 from .losses import fd_sobolev_penalty, first_derivatives
 from .model import CST, count_params
 
@@ -80,7 +80,7 @@ def train_cst(
 
     bs = cfg.train.batch_size
     epochs = cfg.train.epochs
-    n_batches = (len(ytr) + bs - 1) // bs
+    #n_batches = (len(ytr) + bs - 1) // bs
 
     print("\n" + "=" * 76, flush=True)
     print(

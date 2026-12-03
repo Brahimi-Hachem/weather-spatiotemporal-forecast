@@ -4,7 +4,7 @@ import torch
 from wsforecast.config import ModelCfg
 from wsforecast.losses import sobolev_loss, sobolev_penalty
 from wsforecast.metrics import mae, per_variable, rmse
-from wsforecast.model import CST, count_params
+from wsforecast.model import CST
 
 
 def test_mae_rmse_known_values():
