@@ -107,3 +107,6 @@ results.json        full output of the default run
 
 ## Licence
 Code: MIT (see LICENSE). Data: NASA POWER, CC BY 4.0, cited in the Data section.
+
+## Built with AI assistance
+Built with AI assistance for scaffolding and review; data choices, analysis and write-up are mine.
