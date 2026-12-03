@@ -7,7 +7,8 @@ Weather models are usually fitted and judged on the same places. The question he
 
 ## Data
 - Source: NASA POWER hourly point API, community `RE` (https://power.larc.nasa.gov/api/temporal/hourly/point). Variables: T2M, PRECTOTCORR, RH2M, WS2M.
-- Licence: NASA POWER is US government data. The terms were **not checked in this repo**; verify them on the NASA POWER site before publishing.
+- Licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), per the NASA POWER site.
+- Citation: The data was obtained from the POWER Project's Hourly API v2.10.5 (MERRA-2 source), accessed 2026/12/03. NASA Langley Research Center (LaRC) POWER Project, funded through the NASA Earth Science Directorate Applied Science Program. Citation guidance: https://power.larc.nasa.gov/docs/referencing/
 - Date range: 2024-01-01 00:00 to 2024-12-31 23:00 (8,784 hours per location). Default run: 12 locations.
 - Dataset link: https://power.larc.nasa.gov/
 - Note: values are model/satellite-derived (MERRA-2 and others), not station measurements.
@@ -105,7 +106,7 @@ results.json        full output of the default run
 - Try a precipitation-specific model (for example zero-inflated), since no trained model beats persistence on precipitation.
 
 ## Licence
-Code: MIT (see LICENSE). Data: NASA POWER, see the Data section; licensed separately.
+Code: MIT (see LICENSE). Data: NASA POWER, CC BY 4.0, cited in the Data section.
 
 ## Built with AI assistance
 Built with AI assistance for scaffolding and review; data choices, analysis and write-up are mine.
