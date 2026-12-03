@@ -58,6 +58,7 @@ Numbers are copied from `results.json`, rendered by `python -m wsforecast.report
 | 24 h | CST + Sobolev | 0.0087 | 0.0057 | 0.0062 | 2.0690 |
 | 24 h | CST (no Sobolev) | 1.5153 | 2.4988 | 2.5736 | 2.0366 |
 
+
 ![MAE by model](figures/mae_by_model.png)
 
 What the numbers say:
