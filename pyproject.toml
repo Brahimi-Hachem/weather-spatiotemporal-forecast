@@ -1,0 +1,38 @@
+[project]
+name = "weather-spatiotemporal-forecast"
+version = "0.1.0"
+description = "Continuous spatiotemporal transformer vs baselines for hourly weather forecasting at unseen Algerian locations (NASA POWER, 2024)"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+dependencies = [
+  "numpy",
+  "pandas",
+  "requests",
+  "lightgbm",
+  "scikit-learn",
+  "matplotlib",
+  "torch",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]

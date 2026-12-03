@@ -1,0 +1,31 @@
+# Default run: 12 locations, ~25% held out as unseen. Edit and pass with --config.
+[data]
+n_locations = 12          # 12 = quick run; 48 = all locations in locations.py
+year = 2024
+variables = ["T2M", "PRECTOTCORR", "RH2M", "WS2M"]
+raw_dir = "data/raw"
+unseen_fraction = 0.25    # share of locations never used for training
+split_seed = 42           # which locations are held out
+train_end = "2024-09-01"  # target time < train_end -> train
+val_end = "2024-11-01"    # train_end <= target < val_end -> validation; rest -> test
+n_lags = 3                # current value + 2 previous hours
+
+[run]
+horizons = [1, 24]        # forecast horizon in hours
+seeds = [0, 1, 2]
+out_dir = "."
+figures_dir = "figures"
+
+[model]
+d_model = 64
+n_heads = 4
+d_ff = 128
+n_layers = 2              # encoder blocks and decoder blocks
+n_freq = 4                # Fourier bands per coordinate
+
+[train]
+epochs = 50
+batch_size = 256
+lr = 0.0001
+sobolev_order = 2
+sobolev_weight = 0.03     # "gradient factor"; 0 = ablation without Sobolev term
