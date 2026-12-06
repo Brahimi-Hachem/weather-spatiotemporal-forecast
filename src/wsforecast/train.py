@@ -80,7 +80,6 @@ def train_cst(
 
     bs = cfg.train.batch_size
     epochs = cfg.train.epochs
-    #n_batches = (len(ytr) + bs - 1) // bs
 
     print("\n" + "=" * 76, flush=True)
     print(

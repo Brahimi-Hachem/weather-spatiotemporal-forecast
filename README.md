@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/Brahimi-Hachem/weather-spatiotemporal-forecast/actions/workflows/ci.yml/badge.svg)](https://github.com/Brahimi-Hachem/weather-spatiotemporal-forecast/actions)
 
-Hourly 2 m temperature and precipitation forecasts for Algerian cities that were **not in the training data**. It compares a small continuous spatiotemporal transformer (CST, with a Sobolev smoothness penalty) against persistence, climatology and LightGBM. The honest headline: the model wins on temperature at 1 hour, but it does not beat persistence on temperature at 24 hours or on precipitation.
+Hourly 2 m temperature and precipitation forecasts for Algerian cities that were **not in the training data**. It compares a small continuous spatiotemporal transformer (CST, with a Sobolev smoothness penalty) against persistence, climatology and LightGBM. Headline: the model wins on temperature at 1 hour, but it does not beat persistence on temperature at 24 hours or on precipitation.
 
 ## Problem
 Weather models are usually fitted and judged on the same places. The question here is whether a model trained on some locations can forecast at a new location, using only that location's recent observations, its coordinates and the time of year, and whether a smoothness penalty over space and time helps. A neural model is only useful if it beats simple baselines, so every result is checked against them.
@@ -80,13 +80,12 @@ What the numbers say:
 ```
 Config: `configs/default.toml` (12 locations, 3 seeds, horizons 1 and 24, 50 epochs). Pass another file with `--config`.
 
-Tested on a clean clone: no (the folder is not a git clone yet). Tested in place on 2026-12-03: `ruff check` and `pytest` pass (10 tests), and a complete re-run of `configs/default.toml` reproduced every numeric value in `results.json` exactly on that machine (torch 2.11.0+cu128, RTX 5060 Ti).
+Tested on 2026-12-03: `ruff check` and `pytest` pass (10 tests). `results.json` comes from a full run of `configs/default.toml` on one machine (torch 2.11.0+cu128, RTX 5060 Ti).
 
 ## Project structure
 ```
 src/wsforecast/     package code (data, model, losses, train, baselines, run, report, plots)
 configs/            run configuration (TOML)
-notebooks/          exploration only (empty)
 tests/              pytest tests (splits, sample alignment, Sobolev penalty, metrics)
 data/               raw data (git-ignored) + download notes
 figures/            saved plots
