@@ -108,6 +108,9 @@ results.json        full output of the default run
 - Bootstrap over locations and days for confidence intervals on the MAE differences.
 - Try a precipitation-specific model (for example zero-inflated), since no trained model beats persistence on precipitation.
 
+## Thesis
+This project builds on my thesis on Continuous Spatiotemporal Transformers (CST): [docs/thesis-CST.pdf](docs/thesis-CST.pdf).
+
 ## Licence
 Code: MIT (see LICENSE). Data: NASA POWER, CC BY 4.0, cited in the Data section.
 
