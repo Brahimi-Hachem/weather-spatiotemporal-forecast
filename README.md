@@ -92,6 +92,9 @@ figures/            saved plots
 results.json        full output of the default run
 ```
 
+## Relation to my thesis
+This repo is a smaller public rebuild of the model from my master's thesis. The thesis report uses 48 locations and about 160,522 parameters; this repo uses 12 locations and about 175k parameters. The setups differ (locations, held-out split, parameter count), so the numbers here are not comparable with the thesis report and do not reproduce it. A 48-location run with more seeds is planned and will be added here when done.
+
 ## Limits
 - **Small test:** 3 unseen locations and 2 months (Nov–Dec 2024). Hourly samples are strongly autocorrelated, so the effective sample size is far below 4,392. Seed std measures training randomness only, not variation between locations or seasons. No bootstrap intervals were computed (predictions were not saved).
 - **Season extrapolation:** training targets stop at 2024-08-31. Validation (Sep–Oct) is used only to pick the best epoch. The model never trained on autumn targets, and the test months lie outside its training season.
