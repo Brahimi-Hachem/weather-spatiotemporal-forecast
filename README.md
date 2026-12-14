@@ -93,7 +93,7 @@ results.json        full output of the default run
 ```
 
 ## Relation to my thesis
-This repo is a smaller public rebuild of the model from my master's thesis. The thesis report uses 48 locations and about 160,522 parameters; this repo uses 12 locations and about 175k parameters. The setups differ (locations, held-out split, parameter count), so the numbers here are not comparable with the thesis report and do not reproduce it. A 48-location run with more seeds is planned and will be added here when done.
+This repo is a smaller public rebuild of the model from my master's thesis on Continuous Spatiotemporal Transformers (CST); the full report is in [docs/thesis-CST.pdf](docs/thesis-CST.pdf). The thesis report uses 48 locations and about 160,522 parameters; this repo uses 12 locations and about 175k parameters. The setups differ (locations, held-out split, parameter count), so the numbers here are not comparable with the thesis report and do not reproduce it. A 48-location run with more seeds is planned and will be added here when done.
 
 ## Limits
 - **Small test:** 3 unseen locations and 2 months (Nov–Dec 2024). Hourly samples are strongly autocorrelated, so the effective sample size is far below 4,392. Seed std measures training randomness only, not variation between locations or seasons. No bootstrap intervals were computed (predictions were not saved).
@@ -110,9 +110,6 @@ This repo is a smaller public rebuild of the model from my master's thesis. The 
 - Add rolling-origin evaluation so the test is not one season or one split.
 - Bootstrap over locations and days for confidence intervals on the MAE differences.
 - Try a precipitation-specific model (for example zero-inflated), since no trained model beats persistence on precipitation.
-
-## Thesis
-This project builds on my thesis on Continuous Spatiotemporal Transformers (CST): [docs/thesis-CST.pdf](docs/thesis-CST.pdf).
 
 ## Licence
 Code: MIT (see LICENSE). Data: NASA POWER, CC BY 4.0, cited in the Data section.
