@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/Brahimi-Hachem/weather-spatiotemporal-forecast/actions/workflows/ci.yml/badge.svg)](https://github.com/Brahimi-Hachem/weather-spatiotemporal-forecast/actions)
 
-Hourly 2 m temperature and precipitation forecasts for Algerian cities that were **not in the training data**. It compares a small continuous spatiotemporal transformer (CST, with a Sobolev smoothness penalty) against persistence, climatology and LightGBM. Headline: the model wins on temperature at 1 hour, but it does not beat persistence on temperature at 24 hours or on precipitation.
+Hourly 2 m temperature and precipitation forecasts for Algerian cities that were **not in the training data**. It compares a small continuous spatiotemporal transformer (CST, with a Sobolev smoothness penalty) against persistence, climatology and LightGBM. Headline: the model wins on temperature at 1 hour, but it does not beat persistence on temperature at 24 hours, or on precipitation MAE.
 
 ## Problem
 Weather models are usually fitted and judged on the same places. The question here is whether a model trained on some locations can forecast at a new location, using only that location's recent observations, its coordinates and the time of year, and whether a smoothness penalty over space and time helps. A neural model is only useful if it beats simple baselines, so every result is checked against them.
@@ -67,7 +67,7 @@ Numbers are copied from `results.json`, rendered by `python -m wsforecast.report
 What the numbers say:
 - **Temperature, 1 h:** CST + Sobolev is the best model (MAE 0.50 against 0.61 for LightGBM and 0.73 for persistence). The gap to LightGBM is larger than the seed spread, but there are only 3 unseen locations and 2 months (see Limits).
 - **Temperature, 24 h:** persistence (MAE 1.41) beats CST + Sobolev (1.62). CST beats LightGBM (2.45) and the no-Sobolev ablation (3.49).
-- **Precipitation:** no trained model beats persistence at 1 h on MAE (persistence 0.0058, LightGBM 0.0066, CST 0.0110). At 24 h, CST (0.0640) is worse than persistence and both climatologies, and only beats LightGBM (0.0833).
+- **Precipitation:** no trained model beats persistence at 1 h on MAE (persistence 0.0058, LightGBM 0.0066, CST 0.0110). At 24 h, CST (0.0640) is worse than persistence and both climatologies, and only beats LightGBM (0.0833). RMSE says something else at 24 h: CST (0.134), its no-Sobolev version (0.135) and LightGBM (0.145) all beat persistence (0.168), but none beats climatology (0.128). At 1 h, CST and persistence are level on RMSE (0.0406).
 - **Sobolev term:** it makes the output much smoother (about 170 times lower lat derivative at 24 h) and sharply reduces seed variance on temperature. Its validation MSE is slightly higher than the no-penalty ablation, so the gain on unseen locations is not explained by a better fit on validation. It is a generalisation effect, measured on 3 locations.
 
 ## How to run
@@ -109,7 +109,7 @@ This repo is a smaller public rebuild of the model from my master's thesis on Co
 - Run all 48 locations and check whether the temperature result holds with more places.
 - Add rolling-origin evaluation so the test is not one season or one split.
 - Bootstrap over locations and days for confidence intervals on the MAE differences.
-- Try a precipitation-specific model (for example zero-inflated), since no trained model beats persistence on precipitation.
+- Try a precipitation-specific model (for example zero-inflated), since no trained model beats persistence on precipitation MAE, or climatology on 24 h RMSE.
 
 ## Licence
 Code: MIT (see LICENSE). Data: NASA POWER, CC BY 4.0, cited in the Data section.
